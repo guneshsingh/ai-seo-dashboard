@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Settings</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: #e2e4e9;
+    --text: #1b1d23;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 28px;
+  }
+
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  .char-count {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  .char-count.warn { color: var(--danger); }
+
+  .row {
+    display: flex;
+    gap: 12px;
+  }
+  .row .field { flex: 1; }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+
+  .toggle-row .label-group { max-width: 75%; }
+  .toggle-row label { margin-bottom: 2px; }
+
+  .switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #d1d5db;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    top: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  input:checked + .slider { background: var(--accent); }
+  input:checked + .slider::before { transform: translateX(18px); }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-secondary {
+    background: #fff;
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #f3f4f6; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .status {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--success);
+    margin-right: auto;
+  }
+  .status.show { display: flex; }
+
+  .error-text {
+    display: none;
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: 4px;
+  }
+  .field.invalid input,
+  .field.invalid textarea {
+    border-color: var(--danger);
+  }
+  .field.invalid .error-text { display: block; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>SEO settings</h1>
+  <p class="subtitle">Configure how your AI SEO dashboard analyzes and reports on this site.</p>
+
+  <form id="seoForm">
+
+    <div class="section">
+      <div class="section-title">Site details</div>
+
+      <div class="field" id="field-siteName">
+        <label for="siteName">Site name</label>
+        <input type="text" id="siteName" placeholder="My company blog" />
+        <div class="error-text">Enter a site name.</div>
+      </div>
+
+      <div class="field" id="field-siteUrl">
+        <label for="siteUrl">Site URL</label>
+        <input type="url" id="siteUrl" placeholder="https://example.com" />
+        <div class="error-text">Enter a valid URL, e.g. https://example.com.</div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="targetRegion">Target region</label>
+          <select id="targetRegion">
+            <option value="global">Global</option>
+            <option value="us">United States</option>
+            <option value="uk">United Kingdom</option>
+            <option value="in">India</option>
+            <option value="eu">European Union</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="targetLang">Target language</label>
+          <select id="targetLang">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Meta defaults</div>
+
+      <div class="field">
+        <label for="metaTitle">Default meta title template</label>
+        <input type="text" id="metaTitle" placeholder="%page_title% | My Company" />
+        <div class="hint">Use %page_title% as a placeholder.</div>
+      </div>
+
+      <div class="field">
+        <label for="metaDesc">Default meta description</label>
+        <textarea id="metaDesc" maxlength="160" placeholder="A short summary shown in search results."></textarea>
+        <div class="char-count" id="metaDescCount">0 / 160</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Crawling and indexing</div>
+
+      <div class="toggle-row">
+        <div class="label-group">
+          <label for="allowIndexing">Allow search engine indexing</label>
+          <div class="hint">Turn off to keep this site out of search results.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="allowIndexing" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="label-group">
+          <label for="autoSitemap">Auto-generate sitemap</label>
+          <div class="hint">Rebuilds sitemap.xml whenever pages change.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoSitemap" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="label-group">
+          <label for="autoAlt">AI-generated alt text</label>
+          <div class="hint">Fills missing image alt attributes automatically.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoAlt">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Reporting</div>
+
+      <div class="field">
+        <label for="reportFreq">Report frequency</label>
+        <select id="reportFreq">
+          <option value="daily">Daily</option>
+          <option value="weekly" selected>Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+
+      <div class="field" id="field-notifyEmail">
+        <label for="notifyEmail">Notification email</label>
+        <input type="text" id="notifyEmail" placeholder="you@example.com" />
+        <div class="error-text">Enter a valid email address.</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <span class="status" id="statusMsg"><span>&#10003;</span> Settings saved</span>
+      <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+      <button type="submit" class="btn-primary">Save settings</button>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('seoForm');
+  const metaDesc = document.getElementById('metaDesc');
+  const metaDescCount = document.getElementById('metaDescCount');
+  const statusMsg = document.getElementById('statusMsg');
+
+  metaDesc.addEventListener('input', () => {
+    const len = metaDesc.value.length;
+    metaDescCount.textContent = `${len} / 160`;
+    metaDescCount.classList.toggle('warn', len > 150);
+  });
+
+  function setError(fieldId, hasError) {
+    document.getElementById(fieldId).classList.toggle('invalid', hasError);
+  }
+
+  function isValidUrl(value) {
+    try {
+      const u = new URL(value);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    statusMsg.classList.remove('show');
+
+    const siteName = document.getElementById('siteName').value.trim();
+    const siteUrl = document.getElementById('siteUrl').value.trim();
+    const notifyEmail = document.getElementById('notifyEmail').value.trim();
+
+    let valid = true;
+
+    setError('field-siteName', siteName === '');
+    if (siteName === '') valid = false;
+
+    const urlInvalid = siteUrl === '' || !isValidUrl(siteUrl);
+    setError('field-siteUrl', urlInvalid);
+    if (urlInvalid) valid = false;
+
+    const emailInvalid = notifyEmail === '' || !isValidEmail(notifyEmail);
+    setError('field-notifyEmail', emailInvalid);
+    if (emailInvalid) valid = false;
+
+    if (!valid) return;
+
+    const settings = {
+      siteName,
+      siteUrl,
+      targetRegion: document.getElementById('targetRegion').value,
+      targetLang: document.getElementById('targetLang').value,
+      metaTitle: document.getElementById('metaTitle').value.trim(),
+      metaDesc: metaDesc.value.trim(),
+      allowIndexing: document.getElementById('allowIndexing').checked,
+      autoSitemap: document.getElementById('autoSitemap').checked,
+      autoAlt: document.getElementById('autoAlt').checked,
+      reportFreq: document.getElementById('reportFreq').value,
+      notifyEmail
+    };
+
+    // Replace this with your actual save call, e.g.:
+    // fetch('/api/seo-settings', { method: 'POST', body: JSON.stringify(settings) })
+    console.log('Saved SEO settings:', settings);
+
+    statusMsg.classList.add('show');
+    setTimeout(() => statusMsg.classList.remove('show'), 2500);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    form.reset();
+    metaDescCount.textContent = '0 / 160';
+    metaDescCount.classList.remove('warn');
+    ['field-siteName', 'field-siteUrl', 'field-notifyEmail'].forEach(id => setError(id, false));
+    statusMsg.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
