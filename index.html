@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Settings</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: #e2e4e9;
+    --text: #1b1d23;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --success: #16a34a;
+    --success-bg: #ecfdf3;
+    --danger: #dc2626;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.5;
+  }
+
+  main.container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+
+  @media (max-width: 500px) {
+    main.container { padding: 20px; }
+    body { padding: 16px 10px; }
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  .page-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 28px;
+    max-width: 55ch;
+  }
+
+  fieldset {
+    border: none;
+    margin: 0 0 28px;
+    padding: 0;
+  }
+
+  legend {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    width: 100%;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+  .field:last-child { margin-bottom: 0; }
+
+  .row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .row .field { flex: 1 1 160px; }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  .char-count {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 4px;
+  }
+  .char-count.warn { color: var(--danger); }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+  }
+  .toggle-row .label-group label { margin-bottom: 2px; }
+
+  .switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .switch .slider {
+    position: absolute;
+    inset: 0;
+    background: #d1d5db;
+    border-radius: 999px;
+    transition: 0.2s;
+    pointer-events: none;
+  }
+  .switch .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    top: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--accent); }
+  .switch input:checked + .slider::before { transform: translateX(18px); }
+  .switch input:focus-visible + .slider { box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3); }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .status {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--success);
+    background: var(--success-bg);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-right: auto;
+  }
+  .status.show { display: flex; }
+
+  .error-text {
+    display: none;
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: 4px;
+  }
+  .field.invalid input {
+    border-color: var(--danger);
+  }
+  .field.invalid input:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+  }
+  .field.invalid .error-text { display: block; }
+</style>
+</head>
+<body>
+
+<main class="container">
+  <h1>SEO Settings</h1>
+  <p class="page-desc">
+    These settings control how this site is crawled, analyzed, and described in search results.
+    Update them any time — changes apply the next time your dashboard runs an analysis.
+  </p>
+
+  <form id="seoForm" novalidate>
+
+    <fieldset>
+      <legend>Site details</legend>
+
+      <div class="field" id="field-siteName">
+        <label for="siteName">Site name</label>
+        <input type="text" id="siteName" name="siteName" placeholder="My company blog" aria-describedby="siteName-error" aria-required="true">
+        <div class="error-text" id="siteName-error">Enter a site name.</div>
+      </div>
+
+      <div class="field" id="field-siteUrl">
+        <label for="siteUrl">Site URL</label>
+        <input type="url" id="siteUrl" name="siteUrl" placeholder="https://example.com" aria-describedby="siteUrl-error" aria-required="true">
+        <div class="error-text" id="siteUrl-error">Enter a valid URL, e.g. https://example.com.</div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="targetRegion">Target region</label>
+          <select id="targetRegion" name="targetRegion">
+            <option value="global">Global</option>
+            <option value="us">United States</option>
+            <option value="uk">United Kingdom</option>
+            <option value="in">India</option>
+            <option value="eu">European Union</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="targetLang">Target language</label>
+          <select id="targetLang" name="targetLang">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Meta defaults</legend>
+
+      <div class="field">
+        <label for="metaTitle">Default meta title template</label>
+        <input type="text" id="metaTitle" name="metaTitle" placeholder="%page_title% | My Company">
+        <div class="hint">Use %page_title% as a placeholder for each page's title.</div>
+      </div>
+
+      <div class="field">
+        <label for="metaDesc">Default meta description</label>
+        <textarea id="metaDesc" name="metaDesc" maxlength="160" aria-describedby="metaDescCount" placeholder="A short summary shown in search results."></textarea>
+        <div class="char-count" id="metaDescCount">0 / 160</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Crawling and indexing</legend>
+
+      <div class="toggle-row">
+        <div class="label-group">
+          <label for="allowIndexing">Allow search engine indexing</label>
+          <div class="hint">Turn off to keep this site out of search results.</div>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="allowIndexing" name="allowIndexing" checked>
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </div>
+
+      <div class="toggle-row">
+        <div class="label-group">
+          <label for="autoSitemap">Auto-generate sitemap</label>
+          <div class="hint">Rebuilds sitemap.xml automatically whenever pages change.</div>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="autoSitemap" name="autoSitemap" checked>
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <div class="status" id="statusMsg" role="status" aria-live="polite">
+        <span aria-hidden="true">&#10003;</span> Settings saved successfully
+      </div>
+      <button type="submit" class="btn-primary">Save settings</button>
+    </div>
+
+  </form>
+</main>
+
+<script>
+  const form = document.getElementById('seoForm');
+  const metaDesc = document.getElementById('metaDesc');
+  const metaDescCount = document.getElementById('metaDescCount');
+  const statusMsg = document.getElementById('statusMsg');
+  const siteNameInput = document.getElementById('siteName');
+  const siteUrlInput = document.getElementById('siteUrl');
+
+  metaDesc.addEventListener('input', () => {
+    const len = metaDesc.value.length;
+    metaDescCount.textContent = `${len} / 160`;
+    metaDescCount.classList.toggle('warn', len >= 150);
+  });
+
+  function setFieldError(fieldId, hasError) {
+    document.getElementById(fieldId).classList.toggle('invalid', hasError);
+  }
+
+  function isValidUrl(value) {
+    try {
+      const u = new URL(value);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function validate() {
+    let valid = true;
+
+    const nameEmpty = siteNameInput.value.trim() === '';
+    setFieldError('field-siteName', nameEmpty);
+    if (nameEmpty) valid = false;
+
+    const urlValue = siteUrlInput.value.trim();
+    const urlInvalid = urlValue === '' || !isValidUrl(urlValue);
+    setFieldError('field-siteUrl', urlInvalid);
+    if (urlInvalid) valid = false;
+
+    return valid;
+  }
+
+  // Clear an individual field's error as soon as the user fixes it.
+  siteNameInput.addEventListener('input', () => {
+    if (siteNameInput.value.trim() !== '') setFieldError('field-siteName', false);
+  });
+  siteUrlInput.addEventListener('input', () => {
+    if (isValidUrl(siteUrlInput.value.trim())) setFieldError('field-siteUrl', false);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    statusMsg.classList.remove('show');
+
+    if (!validate()) {
+      const firstInvalid = form.querySelector('.field.invalid input');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    const settings = {
+      siteName: siteNameInput.value.trim(),
+      siteUrl: siteUrlInput.value.trim(),
+      targetRegion: document.getElementById('targetRegion').value,
+      targetLang: document.getElementById('targetLang').value,
+      metaTitle: document.getElementById('metaTitle').value.trim(),
+      metaDesc: metaDesc.value.trim(),
+      allowIndexing: document.getElementById('allowIndexing').checked,
+      autoSitemap: document.getElementById('autoSitemap').checked
+    };
+
+    // Frontend-only demonstration — no backend or API call.
+    console.log('SEO settings saved:', settings);
+
+    statusMsg.classList.add('show');
+    setTimeout(() => statusMsg.classList.remove('show'), 3000);
+  });
+</script>
+
+</body>
+</html>
